@@ -240,6 +240,7 @@ export async function getImageBlockQuality(
   );
 
   const fill = engine.block.getFill(imageId);
+  if (fill == null) return 1;
   const imageURI = engine.block.getString(fill, 'fill/image/imageFileURI');
   if (!imageURI) return 1;
 
